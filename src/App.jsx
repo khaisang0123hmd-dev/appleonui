@@ -5,6 +5,7 @@ import { WelcomeScreen } from './screens/WelcomeScreen'
 import { ExploreScreen } from './screens/ExploreScreen'
 import { TrailScreen } from './screens/TrailScreen'
 import { ProfileScreen } from './screens/ProfileScreen'
+import { InstallAppModal, InstallButton, usePwaInstall } from './components/InstallAppModal'
 
 const SCREEN_LIST = [
   { id: 'welcome', label: 'Welcome' },
@@ -25,6 +26,8 @@ export default function App() {
   const [selectedTrail, setSelectedTrail] = useState(TRAILS[0])
   const [toast, setToast] = useState(null)
 
+  const { isInstalled, isIOS, showGuide, setShowGuide, promptInstall } = usePwaInstall()
+
   const handleSelectTab = (tabId) => {
     if (tabId === 'explore') {
       setScreen('explore')
@@ -40,30 +43,44 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-surface-canvas px-4 py-6">
-      {/* Subtle FigCraft screen switcher on desktop stage */}
-      <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
-        {SCREEN_LIST.map((item) => {
-          const active = screen === item.id
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setScreen(item.id)}
-              className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium leading-[16px] transition-colors duration-200 ${
-                active
-                  ? 'bg-brand-primary text-ink-onBrand'
-                  : 'border border-border-default bg-surface-card text-ink-secondary hover:text-ink-primary'
-              }`}
-            >
-              {item.label}
-            </button>
-          )
-        })}
-      </div>
+    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-surface-page sm:bg-surface-canvas sm:px-4 sm:py-6">
+      {/* Top bar: screen switcher on desktop + Install App button when not in standalone mode */}
+      {!isInstalled && (
+        <div className="flex w-full max-w-[390px] flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:mb-4 sm:justify-center sm:px-0 sm:py-0">
+          <div className="hidden flex-wrap items-center justify-center gap-2 sm:flex">
+            {SCREEN_LIST.map((item) => {
+              const active = screen === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setScreen(item.id)}
+                  className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium leading-[16px] transition-colors duration-200 ${
+                    active
+                      ? 'bg-brand-primary text-ink-onBrand'
+                      : 'border border-border-default bg-surface-card text-ink-secondary hover:text-ink-primary'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              )
+            })}
+          </div>
 
-      {/* Exact 390x844 mobile artboard frame from appleonui.figcraft */}
-      <div className="relative h-[844px] w-[390px] max-w-full overflow-hidden rounded-[28px] border border-border-default bg-surface-page shadow-card">
+          <span className="text-[12px] font-semibold text-brand-primary sm:hidden">
+            Ridgeline Trails
+          </span>
+
+          <InstallButton compact onClick={promptInstall} />
+        </div>
+      )}
+
+      {/* Exact 390x844 mobile artboard on desktop, edge-to-edge full-screen on mobile / standalone PWA */}
+      <div
+        className={`relative w-full overflow-hidden bg-surface-page sm:h-[844px] sm:w-[390px] sm:rounded-[28px] sm:border sm:border-border-default sm:shadow-card ${
+          isInstalled ? 'h-dvh' : 'h-[calc(100dvh-48px)]'
+        }`}
+      >
         <AnimatePresence mode="wait">
           {screen === 'welcome' && (
             <motion.div
@@ -119,7 +136,11 @@ export default function App() {
               transition={DISSOLVE_TRANSITION}
               className="h-full w-full"
             >
-              <ProfileScreen onSelectTab={handleSelectTab} />
+              <ProfileScreen
+                onSelectTab={handleSelectTab}
+                isInstalled={isInstalled}
+                onInstallClick={promptInstall}
+              />
             </motion.div>
           )}
         </AnimatePresence>
@@ -139,6 +160,12 @@ export default function App() {
           )}
         </AnimatePresence>
       </div>
+
+      <InstallAppModal
+        isOpen={showGuide}
+        isIOS={isIOS}
+        onClose={() => setShowGuide(false)}
+      />
     </div>
   )
 }

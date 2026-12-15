@@ -17,7 +17,7 @@ const MENU_ITEMS = [
   { id: 'settings', label: 'Settings', Icon: SlidersIcon, iconProps: {}, note: 'Metric units (km, m)' },
 ]
 
-export function ProfileScreen({ onSelectTab }) {
+export function ProfileScreen({ onSelectTab, isInstalled = false, onInstallClick }) {
   const [activeMenu, setActiveMenu] = useState(null)
 
   return (
@@ -70,6 +70,21 @@ export function ProfileScreen({ onSelectTab }) {
               <ChevronRightIcon size={16} className="h-[16px] w-[16px] shrink-0 text-ink-secondary" />
             </motion.button>
           ))}
+
+          {!isInstalled && onInstallClick && (
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.99 }}
+              onClick={onInstallClick}
+              className="flex h-[50px] w-full items-center gap-[12px] border-t border-border-default/60 py-[14px] text-left transition-opacity hover:opacity-80"
+            >
+              <DownloadIcon className="h-[20px] w-[20px] shrink-0 text-brand-primary" />
+              <span className="flex-1 text-[15px] font-medium leading-[22px] text-brand-primary">
+                Cài đặt ứng dụng
+              </span>
+              <ChevronRightIcon size={16} className="h-[16px] w-[16px] shrink-0 text-brand-primary" />
+            </motion.button>
+          )}
         </div>
 
         <AnimatePresence>

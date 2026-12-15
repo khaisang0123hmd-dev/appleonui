@@ -1,0 +1,25 @@
+<svg width="512" height="512" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="36" y1="0" x2="36" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BFE3D6" />
+      <stop offset="1" stop-color="#F8ECD4" />
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="72" height="72" rx="14" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="72" height="72" fill="url(#sky)" />
+    <circle cx="56.88" cy="18" r="7.92" fill="#F2A541" />
+    <path
+      transform="translate(0 23.04)"
+      d="M0 21.6L14.4 5.76L27.36 17.28L41.76 0L57.6 18.72L72 10.08L72 48.96L0 48.96L0 21.6Z"
+      fill="#6FB09B"
+    />
+    <path
+      transform="translate(0 41.76)"
+      d="M0 18.72L14.4 4.32L27.36 14.4L41.76 0L57.6 17.28L72 8.64L72 30.24L0 30.24L0 18.72Z"
+      fill="#1F6F5C"
+    />
+  </g>
+</svg>

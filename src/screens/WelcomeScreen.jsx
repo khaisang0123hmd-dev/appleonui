@@ -5,7 +5,7 @@ import { RidgePicture } from '../components/Icons'
 export function WelcomeScreen({ onGetStarted }) {
   return (
     <div className="flex h-full w-full flex-col bg-surface-page">
-      <div className="h-[440px] w-full shrink-0 overflow-hidden">
+      <div className="h-[48dvh] max-h-[440px] min-h-[260px] w-full shrink-0 overflow-hidden sm:h-[440px]">
         <RidgePicture variant="welcome" className="h-full w-full" />
       </div>
 
