@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "figcraft": {
+      "command": "C:/Program Files/ArtCraft/FigCraft/figcraft-cli.exe",
+      "args": [
+        "mcp",
+        "--headless",
+        "--automation-read-root", "C:/appleonui",
+        "--automation-write-root", "C:/appleonui"
+      ]
+    }
+  }
+}
